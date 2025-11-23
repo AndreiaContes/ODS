@@ -1,0 +1,668 @@
+/* -------------------------------------------
+   GRADIENTE OFICIAL ODS 17 - Fundo da página
+   - Usa as cores oficiais da ODS 17 da ONU
+   - Gradiente diagonal de azul escuro para claro
+  ----------------------------------------------*/ 
+body {
+    /* Gradiente com 3 tons de azul */
+    background: linear-gradient(135deg, #082e74 0%, #336be4 50%, #8facf7 100%);
+    margin: 0; /* Remove margem padrão */
+    padding: 0; /* Remove padding padrão */
+    color: #fff; /* Texto branco por padrão */
+    font-family: 'Segoe UI', Arial, sans-serif; /* Fonte moderna */
+    line-height: 1.6; /* Espaçamento entre linhas */
+    overflow-x: hidden; /* Evita scroll horizontal indesejado */
+}
+
+/* ----------------------------------------------------------------
+   ANIMAÇÕES GLOBAIS - Animações em toda a página
+------------------------------------------------------------------- */
+
+/* Animação de entrada com fade (aparece de baixo para cima) */
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Começa invisível */
+        transform: translateY(30px); /* 30px abaixo */
+    }
+    to {
+        opacity: 1; /* Fica visível */
+        transform: translateY(0); /* Posição normal */
+    }
+}
+
+/* Animação de entrada da esquerda -
+/* @keyframes:
+   Define as etapas de uma animação em CSS.
+   Aqui criamos os quadros (início, meio, fim) que descrevem
+   como o elemento deve se mover, mudar de cor, opacity, tamanho, etc. */
+ 
+ /* from { ... } to { ... }:
+   Define o início e o fim de uma animação.
+   - from: estado inicial do elemento
+       opacity: 0 -> invisível
+       transform: translateX(-50px) -> deslocado 50px à esquerda
+   - to: estado final do elemento
+       opacity: 1 -> totalmente visível
+       transform: translateX(0) -> posição original
+   Resultado: o elemento aparece deslizando da esquerda para a posição normal. */
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px); /* 50px à esquerda */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animação de pulsar (cresce e diminui) */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1); /* Tamanho normal */
+    }
+    50% {
+        transform: scale(1.05); /* 5% maior */
+    }
+}
+
+/* Animação de bounce (pular) */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0); /* Posição normal */
+    }
+    50% {
+        transform: translateY(-10px); /* 10px para cima */
+    }
+}
+
+/* Animação de expansão (para áreas expansíveis) */
+@keyframes expandir {
+    from {
+        opacity: 0; /* Começa invisível */
+        transform: translateY(-10px); /* 10px acima */
+    }
+    to {
+        opacity: 1; /* Totalmente visível */
+        transform: translateY(0); /* Posição normal */
+    }
+}
+
+/* Classe aplicada a elementos que animam ao rolar */
+.animate-on-scroll {
+    opacity: 0; /* Começa invisível */
+    /* Será animado pelo JavaScript quando entrar na viewport */
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Animação de fade-in simples */
+.animate-fade-in {
+    animation: fadeIn 1.2s ease-out;
+}
+
+/* ---------------------------------------
+   BANNER SUPERIOR ODS 17
+   - Imagem de fundo grande com overlay
+   - Conteúdo centralizado
+------------------------------------------- */
+.banner-ods17 {
+    position: relative; /* Para posicionar overlay */
+    width: 100%; /* Largura total */
+    height: 500px; /* Altura aumentada para impacto visual */
+    /* Imagem de fundo centralizada e coberta */
+    background: url('../img/cooperação.jpg') center/cover no-repeat;
+    display: flex; /* Flexbox para centralizar */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    text-align: center; /* Texto centralizado */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Sombra abaixo do banner */
+}
+
+/* Overlay escuro sobre o banner para melhorar legibilidade */
+.banner-overlay {
+    position: absolute; /* Cobre todo o banner */
+    width: 100%;
+    height: 100%;
+    /* Gradiente de cima (mais escuro) para baixo (mais claro) */
+    background: linear-gradient(to bottom, rgba(10, 25, 70, 0.7), rgba(25, 67, 145, 0.5));
+    top: 0;
+    left: 0;
+}
+
+/* Conteúdo do banner (fica acima do overlay) */
+.banner-content {
+    position: relative; /* Fica acima do overlay */
+    z-index: 5; /* Prioridade alta */
+    text-align: center;
+    max-width: 90%; /* Não ultrapassa 90% da largura */
+}
+
+/* Ícone grande no banner (mãos se ajudando) */
+.banner-icon {
+    font-size: 4em; /* Tamanho grande */
+    margin-bottom: 20px; /* Espaço abaixo */
+    color: #8facf7; /* Azul claro */
+    animation: pulse 2s infinite; /* Pulsa continuamente */
+}
+
+/* Título principal do banner */
+.banner-content h1 {
+    font-size: 3rem; /* Tamanho grande */
+    margin-bottom: 15px;
+    font-weight: 700; /* Negrito */
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.5); /* Sombra para destaque */
+}
+
+/* Subtítulo do banner */
+.banner-content p {
+    font-size: 1.4rem;
+    margin-top: 0;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+}
+
+/* Indicador de scroll (seta animada) */
+.scroll-indicator {
+    margin-top: 30px;
+    font-size: 2em;
+    animation: bounce 2s infinite; /* Pula continuamente */
+    cursor: pointer; /* Indica que é clicável */
+}
+
+/* ---------------------------------------
+   SEÇÃO DE ESTATÍSTICAS ANIMADAS
+   - Cards com números que contam de 0 até o valor final
+------------------------------------------ */
+.stats-section {
+    padding: 60px 20px; /* Espaçamento interno */
+    background: rgba(255,255,255,0.05); /* Fundo branco semi-transparente */
+    backdrop-filter: blur(10px); /* Efeito de desfoque */
+}
+
+/* Container das estatísticas */
+.stats-container {
+    display: flex; /* Layout flexível */
+    justify-content: center; /* Centraliza horizontalmente */
+    gap: 40px; /* Espaço entre os cards */
+    flex-wrap: wrap; /* Quebra linha em telas pequenas */
+    max-width: 1200px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza */
+}
+
+/* Card individual de estatística */
+.stat-card {
+    background: rgba(255,255,255,0.15); /* Fundo branco semi-transparente */
+    padding: 40px 30px; /* Espaçamento interno */
+    border-radius: 20px; /* Cantos arredondados */
+    text-align: center; /* Texto centralizado */
+    min-width: 250px; /* Largura mínima */
+    backdrop-filter: blur(10px); /* Efeito de desfoque */
+    border: 2px solid rgba(255,255,255,0.2); /* Borda sutil */
+    transition: all 0.3s ease; /* Transição suave */
+}
+
+/* Efeito hover (passar o maouse sobre um elemento) no card de estatística */
+.stat-card:hover {
+    transform: translateY(-10px); /* Sobe 10px */
+    background: rgba(255,255,255,0.25); /* Fundo mais opaco */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Sombra maior */
+}
+
+/* Ícone dentro do card de estatística */
+.stat-icon {
+    font-size: 3em; /* Tamanho grande */
+    color: #8facf7; /* Azul claro */
+    margin-bottom: 15px;
+}
+
+/* Número animado dentro do card */
+.stat-number {
+    font-size: 3.5em; /* Muito grande */
+    font-weight: bold; /* Negrito */
+    margin: 10px 0;
+    color: #fff; /* Branco */
+}
+
+/* Texto descritivo do card de estatística */
+.stat-card p {
+    font-size: 1.1em;
+    margin: 0;
+}
+
+/* ---------------------------------------
+   TÍTULOS DAS SEÇÕES
+   - Títulos grandes com ícones
+------------------------------------------ */
+.section-title {
+    text-align: center; /* Centralizado */
+    font-size: 2.5em; /* Tamanho grande */
+    margin: 40px 0; /* Espaçamento vertical */
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.3); /* Sombra suave */
+}
+
+/* Ícones nos títulos das seções */
+.section-title i {
+    margin-right: 15px; /* Espaço à direita */
+    color: #8facf7; /* Azul claro */
+}
+
+/* -----------------------------------------
+   CARROSSEL DE CARDS
+   - Cards interativos que expandem ao clicar
+--------------------------------------------*/
+.carousel-section {
+    margin: 60px auto; /* Espaçamento vertical */
+    width: 100%; /* Largura total */
+    padding: 20px; /* Espaçamento interno */
+}
+
+/* Container dos cards */
+.carousel-container {
+    display: flex; /* Layout flexível */
+    gap: 30px; /* Espaço entre cards */
+    justify-content: center; /* Centraliza */
+    flex-wrap: wrap; /* Quebra linha se necessário */
+    max-width: 1300px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza */
+}
+
+/* Card individual */
+.card {
+    min-width: 320px; /* Largura mínima */
+    max-width: 380px; /* Largura máxima */
+    background: rgba(255, 255, 255, 0.95); /* Fundo quase branco */
+    color: #0a2e73; /* Texto azul escuro */
+    border-radius: 20px; /* Cantos arredondados */
+    padding: 25px; /* Espaçamento interno */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Sombra para profundidade */
+    transition: all 0.4s ease; /* Transição suave */
+    position: relative; /* Para posicionar ícone no canto */
+    overflow: hidden; /* Esconde conteúdo que transborda */
+}
+
+/* Efeito hover no card */
+.card:hover {
+    transform: translateY(-10px) scale(1.02); /* Sobe e aumenta levemente */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4); /* Sombra maior */
+}
+
+/* Wrapper do ícone no canto superior direito */
+.card-icon-wrapper {
+    position: absolute; /* Posição absoluta no card */
+    top: 20px; /* 20px do topo */
+    right: 20px; /* 20px da direita */
+    background: rgba(25, 67, 145, 0.1); /* Fundo azul semi-transparente */
+    padding: 15px; /* Espaçamento interno */
+    border-radius: 50%; /* Circular */
+}
+
+/* Ícone no canto do card */
+.card-icon-top {
+    font-size: 2em; /* Tamanho médio-grande */
+    color: #194391; /* Azul escuro */
+}
+
+/* Imagem dentro do card */
+.card-img {
+    width: 100%; /* Largura total */
+    border-radius: 15px; /* Cantos arredondados */
+    height: 200px; /* Altura fixa */
+    object-fit: cover; /* Preenche sem distorcer */
+    margin-bottom: 20px; /* Espaço abaixo */
+    transition: transform 0.3s ease; /* Transição suave */
+}
+
+/* Efeito hover na imagem do card */
+.card:hover .card-img {
+    transform: scale(1.05); /* Aumenta 5% */
+}
+
+/* Título do card */
+.card h3 {
+    margin: 20px 0 15px 0;
+    font-size: 1.5em;
+    color: #0a2e73; /* Azul escuro */
+}
+
+/* Parágrafo do card */
+.card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #1a3c6e; /* Azul médio */
+    margin-bottom: 20px;
+}
+
+/* Botão do card (Saiba Mais, Explorar, Ver Impactos) */
+.btn-card {
+    margin-top: 15px;
+    /* Gradiente azul */
+    background: linear-gradient(135deg, #194391 0%, #336be4 100%);
+    color: #fff; /* Texto branco */
+    padding: 12px 25px; /* Espaçamento interno */
+    border: none; /* Sem borda */
+    border-radius: 25px; /* Muito arredondado (estilo pílula) */
+    font-weight: bold; /* Negrito */
+    font-size: 1rem;
+    cursor: pointer; /* Indica que é clicável */
+    transition: all 0.3s ease; /* Transição suave */
+    box-shadow: 0 4px 15px rgba(25, 67, 145, 0.4); /* Sombra azul */
+    width: 100%; /* Largura total do card */
+}
+
+/* Efeito hover no botão do card */
+.btn-card:hover {
+    /* Gradiente mais claro */
+    background: linear-gradient(135deg, #336be4 0%, #5a8ef7 100%);
+    transform: translateY(-2px); /* Sobe 2px */
+    box-shadow: 0 6px 20px rgba(25, 67, 145, 0.6); /* Sombra maior */
+}
+
+/* Ícone dentro do botão */
+.btn-card i {
+    margin-right: 8px; /* Espaço à direita */
+}
+
+/*------------------------------------------------------------------------
+   ÁREA EXPANSÍVEL DOS CARDS  - Conteúdo adicional que aparece ao clicar
+--------------------------------------------------------------------------- */
+.card-expandido {
+    display: none; /* Oculto por padrão */
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(25, 67, 145, 0.1); /* Fundo azul claro */
+    border-radius: 12px; /* Cantos arredondados */
+}
+
+/* Quando a classe 'ativo' é adicionada, mostra o conteúdo */
+.card-expandido.ativo {
+    display: block !important; /* Força exibição */
+    animation: expandir 0.4s ease-in-out; /* Animação de entrada */
+}
+
+/* Título dentro da área expandida */
+.card-expandido h3 {
+    color: #0a2e73; /* Azul escuro */
+    margin-bottom: 15px;
+}
+
+/* Ícone no título da área expandida */
+.card-expandido h3 i {
+    margin-right: 10px;
+    color: #194391; /* Azul médio */
+}
+
+/* Parágrafos dentro da área expandida */
+.card-expandido p {
+    margin: 12px 0;
+    color: #1a3c6e; /* Azul médio */
+}
+
+/* Botão "Fechar" da área expandida */
+.btn-fechar {
+    background: #0a2e73; /* Azul escuro */
+    color: #fff; /* Texto branco */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px; /* Arredondado */
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+/* Efeito hover no botão "Fechar" */
+.btn-fechar:hover {
+    background: #194391; /* Azul mais claro */
+    transform: scale(1.05); /* Aumenta 5% */
+}
+
+/* Ícone no botão "Fechar" */
+.btn-fechar i {
+    margin-right: 8px;
+}
+
+/*-----------------------------------------
+   SEÇÃO METAS ODS 17
+   - Grid de metas com progress bars
+--------------------------------------------*/
+.ods17-metas {
+    margin: 80px auto; /* Espaçamento vertical */
+    width: 90%; /* 90% da largura da tela */
+    max-width: 1200px; /* Largura máxima */
+}
+
+/* Grid das metas */
+.metas-grid {
+    display: grid; /* Layout em grade */
+    /* Colunas se ajustam automaticamente, mínimo 350px */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px; /* Espaço entre os itens */
+    margin-top: 40px;
+}
+
+/* Item individual de meta */
+.meta-item {
+    background: rgba(255,255,255,0.15); /* Fundo branco semi-transparente */
+    backdrop-filter: blur(10px); /* Efeito de desfoque */
+    padding: 30px;
+    border-radius: 20px;
+    display: flex; /* Layout flexível */
+    gap: 20px; /* Espaço entre ícone e conteúdo */
+    align-items: flex-start; /* Alinha ao topo */
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.1); /* Borda sutil */
+}
+
+/* Efeito hover no item de meta */
+.meta-item:hover {
+    background: rgba(255,255,255,0.25); /* Fundo mais opaco */
+    transform: translateX(10px); /* Desloca 10px para direita */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2); /* Sombra */
+}
+
+/* Ícone da meta (circular) */
+.meta-icon {
+    background: rgba(255,255,255,0.2); /* Fundo branco semi-transparente */
+    padding: 20px;
+    border-radius: 50%; /* Circular */
+    font-size: 2em;
+    color: #fff; /* Branco */
+    min-width: 70px; /* Largura mínima */
+    height: 70px; /* Altura fixa */
+    display: flex; /* Flexbox */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+}
+
+/* Conteúdo da meta (título, texto, barra) */
+.meta-content {
+    flex: 1; /* Ocupa espaço restante */
+}
+
+/* Título da meta */
+.meta-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.3em;
+}
+
+/* Texto da meta */
+.meta-content p {
+    margin: 0 0 15px 0;
+    font-size: 1em;
+    opacity: 0.9; /* Levemente transparente */
+}
+
+/* --------------------------------------
+   BARRA DE PROGRESSO
+   - Barra que preenche animadamente
+----------------------------------------- */
+.progress-bar {
+    width: 100%; /* Largura total */
+    height: 10px; /* Altura da barra */
+    background: rgba(255,255,255,0.2); /* Fundo cinza claro */
+    border-radius: 10px; /* Cantos arredondados */
+    overflow: hidden; /* Esconde transbordamento */
+}
+
+/* Preenchimento da barra de progresso */
+.progress-fill {
+    height: 100%; /* Altura total */
+    /* Gradiente de azul claro para branco */
+    background: linear-gradient(90deg, #8facf7 0%, #fff 100%);
+    width: 0; /* Começa vazio */
+    transition: width 2s ease-out; /* Preenche em 2 segundos */
+    border-radius: 10px;
+    /* A largura é definida por JavaScript baseado no data-progress */
+}
+
+/*-----------------------------------------
+   CONEXÃO ODS 17 + ODS 11
+   - Cards mostrando relação entre as ODSs
+-------------------------------------------- */
+.ods17-conexao {
+    margin: 80px auto;
+    width: 90%;
+    max-width: 1200px;
+}
+
+/* Container dos cards de conexão */
+.conexao-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+/* Card individual de conexão */
+.conexao-card {
+    background: rgba(255,255,255,0.95); /* Fundo quase branco */
+    color: #0a2e73; /* Texto azul escuro */
+    padding: 35px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+/* Efeito hover no card de conexão */
+.conexao-card:hover {
+    transform: translateY(-10px); /* Sobe 10px */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4); /* Sombra maior */
+}
+
+/* Ícone circular do card de conexão */
+.conexao-icon {
+    /* Gradiente azul */
+    background: linear-gradient(135deg, #194391 0%, #336be4 100%);
+    color: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%; /* Circular */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto; /* Centralizado */
+    font-size: 2.5em;
+}
+
+/* Título do card de conexão */
+.conexao-card h3 {
+    margin: 20px 0 15px 0;
+    font-size: 1.4em;
+    color: #0a2e73;
+}
+
+/* Texto do card de conexão */
+.conexao-card p {
+    font-size: 1.05em;
+    line-height: 1.6;
+    color: #1a3c6e;
+}
+
+/*------------------------------------------------
+   SEÇÃO DE VÍDEO - Vídeo do YouTube incorporado
+---------------------------------------------------*/
+.ods17-video {
+    width: 90%;
+    max-width: 900px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+/* Wrapper do vídeo com bordas arredondadas */
+.video-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden; /* Aplica border-radius no iframe */
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4); /* Sombra forte */
+    background: rgba(0,0,0,0.2); /* Fundo escuro */
+    padding: 10px; /* Espaçamento interno */
+}
+
+/* Iframe do YouTube */
+.video-wrapper iframe {
+    border-radius: 15px;
+    width: 100%;
+    height: 450px;
+}
+
+/*-----------------------------------------
+   RODAPÉ - Footer com informações e links
+------------------------------------------- */
+.footer {
+    /* Gradiente azul escuro */
+    background: linear-gradient(135deg, #0a2e73 0%, #194391 100%);
+    text-align: center;
+    padding: 40px 20px;
+    color: #fff;
+    margin-top: 80px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.3); /* Sombra para cima */
+}
+
+/* Conteúdo do footer */
+.footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Ícone de graduação no footer */
+.footer i.fa-graduation-cap {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    color: #8facf7; /* Azul claro */
+}
+
+/* Texto do footer */
+.footer p {
+    font-size: 1.1em;
+    margin: 15px 0;
+}
+
+/* Container dos links do footer */
+.footer-links {
+    margin-top: 20px;
+}
+
+/* Link do footer (para site da ONU) */
+.footer-links a {
+    color: #8facf7; /* Azul claro */
+    text-decoration: none; /* Sem sublinhado */
+    font-weight: bold;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+    border: 2px solid #8facf7; /* Borda azul */
+    border-radius: 25px; /* Arredondado */
+    display: inline-block;
+}
+
+/* Efeito ao passar o mouse sobre link do footer */
+.footer-links a:hover {
+    background: #8facf7; /* Fundo azul claro */
+    color: #0a2e73; /* Texto azul escuro */
+    transform: translateY(-3px); /* Sobe 3px */
+}
+
+

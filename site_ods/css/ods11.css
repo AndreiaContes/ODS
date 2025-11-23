@@ -1,0 +1,557 @@
+/* ==========================================
+   FUNDO ODS 11 (LARANJA OFICIAL)
+   - Define o fundo gradiente da página
+   - Cores oficiais da ODS 11 da ONU
+========================================== */
+body {
+    /* Gradiente diagonal de laranja claro para escuro */
+    background: linear-gradient(135deg, #f7a645 0%, #e58b22 50%, #d06f0a 100%);
+    margin: 0; /* Remove margem padrão do navegador */
+    padding: 0; /* Remove padding padrão do navegador */
+    color: #fff; /* Cor do texto padrão: branco */
+    font-family: 'Segoe UI', Arial, sans-serif; /* Fonte moderna e limpa */
+    line-height: 1.6; /* Espaçamento entre linhas para melhor leitura */
+}
+
+/* ==========================================
+   CONTAINER PRINCIPAL
+   - Centraliza todo o conteúdo da página
+   - Define largura máxima para telas grandes
+========================================== */
+.container {
+    max-width: 1200px; /* Largura máxima em telas grandes */
+    margin: 0 auto; /* Centraliza horizontalmente */
+    padding: 20px; /* Espaçamento interno */
+}
+
+/* ==========================================
+   BANNER SUPERIOR
+   - Imagem de destaque no topo da página
+   - Contém título e subtítulo da ODS 11
+========================================== */
+.banner-ods11 {
+    position: relative; /* Permite posicionamento absoluto dos filhos */
+    width: 100%; /* Ocupa toda a largura */
+    height: 400px; /* Altura do banner */
+    /* Imagem de fundo do banner */
+    background: url('../img/banner_ods11.jpg') center/cover no-repeat;
+    display: flex; /* Flexbox para centralizar conteúdo */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    text-align: center; /* Texto centralizado */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* Sombra suave embaixo */
+}
+
+/* Overlay escuro sobre a imagem do banner */
+.banner-overlay {
+    position: absolute; /* Posiciona sobre a imagem */
+    width: 100%; /* Cobre toda a largura */
+    height: 100%; /* Cobre toda a altura */
+    /* Gradiente escuro para melhorar legibilidade do texto */
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(230,139,34,0.3));
+    top: 0; /* Alinha ao topo */
+    left: 0; /* Alinha à esquerda */
+}
+
+/* Conteúdo do banner (título e subtítulo) */
+.banner-content {
+    position: relative; /* Fica acima do overlay */
+    z-index: 10; /* Garante que fique na frente */
+    padding: 20px; /* Espaçamento interno */
+}
+
+/* Título principal do banner (H1) */
+.banner-content h1 {
+    font-size: 2.8em; /* Tamanho grande para destaque */
+    margin: 0 0 15px 0; /* Espaçamento apenas embaixo */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5); /* Sombra para legibilidade */
+    animation: fadeInDown 1s ease-out; /* Animação de entrada de cima */
+}
+
+/* Subtítulo do banner (parágrafo) */
+.banner-content p {
+    font-size: 1.4em; /* Tamanho médio */
+    margin: 0; /* Sem margem */
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5); /* Sombra suave */
+    animation: fadeInUp 1s ease-out 0.3s both; /* Animação de entrada de baixo com delay */
+}
+
+/* ==========================================
+   ANIMAÇÕES DA PÁGINA
+   - Movimentos suaves ao carregar elementos
+========================================== */
+
+/* Animação: elemento desce suavemente */
+@keyframes fadeInDown {
+    from {
+        opacity: 0; /* Invisível no início */
+        transform: translateY(-30px); /* 30px acima da posição final */
+    }
+    to {
+        opacity: 1; /* Totalmente visível */
+        transform: translateY(0); /* Posição normal */
+    }
+}
+
+/* Animação: elemento sobe suavemente */
+@keyframes fadeInUp {
+    from {
+        opacity: 0; /* Invisível no início */
+        transform: translateY(30px); /* 30px abaixo da posição final */
+    }
+    to {
+        opacity: 1; /* Totalmente visível */
+        transform: translateY(0); /* Posição normal */
+    }
+}
+
+/* Animação: pulsar (crescer e diminuir) */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1); /* Tamanho normal */
+    }
+    50% {
+        transform: scale(1.05); /* Aumenta 5% */
+    }
+}
+
+/* ==========================================
+   CENTRALIZAÇÃO DE TEXTO
+   - Aplica em seções com classe texto-centralizado
+========================================== */
+.texto-centralizado {
+    text-align: center; /* Centraliza todo o texto */
+    margin: 40px 0; /* Espaçamento vertical */
+}
+
+/* Títulos das seções (H2) */
+.texto-centralizado h2 {
+    font-size: 2.2em; /* Tamanho grande */
+    margin-bottom: 20px; /* Espaço abaixo do título */
+    color: #fff; /* Branco */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Sombra suave */
+}
+
+/* Ícones nos títulos das seções */
+.texto-centralizado h2 i {
+    margin-right: 10px; /* Espaço entre ícone e texto */
+    color: #ffe2b3; /* Tom de laranja claro */
+}
+
+/* Parágrafos nas seções centralizadas */
+.texto-centralizado p {
+    font-size: 1.1em; /* Tamanho médio */
+    max-width: 900px; /* Largura máxima para não ficar muito largo */
+    margin: 15px auto; /* Centraliza e adiciona espaço vertical */
+    background: rgba(255,255,255,0.1); /* Fundo semi-transparente */
+    padding: 20px; /* Espaçamento interno */
+    border-radius: 10px; /* Cantos arredondados */
+    backdrop-filter: blur(5px); /* Efeito de desfoque no fundo */
+    line-height: 1.8; /* Espaçamento entre linhas */
+}
+
+/*-----------------------------------------
+   CARROSSEL DE IMAGENS
+   - Exibe 4 imagens em rotação automática
+--------------------------------------------*/
+
+/* Container do carrossel */
+.carousel-section {
+    width: 100%; /* Ocupa toda a largura disponível */
+    max-width: 900px; /* Largura máxima */
+    margin: 50px auto; /* Centraliza e adiciona espaço vertical */
+}
+
+/* Área do carrossel onde as imagens aparecem */
+.carousel {
+    position: relative; /* Para posicionar botões absolutamente */
+    overflow: hidden; /* Esconde partes das imagens fora da área */
+    border-radius: 15px; /* Cantos arredondados */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Sombra para profundidade */
+    background: #000; /* Fundo preto */
+}
+
+/* Cada slide individual (imagem) */
+.slides {
+    display: none; /* Escondido por padrão */
+    position: relative; /* Para posicionar a legenda */
+}
+
+/* Imagens dentro dos slides */
+.slides img {
+    width: 100%; /* Ocupa toda a largura do carrossel */
+    border-radius: 15px; /* Cantos arredondados */
+    display: block; /* Remove espaço extra embaixo da imagem */
+}
+
+/* Legenda sobre cada imagem do carrossel */
+.carousel-caption {
+    position: absolute; /* Posiciona sobre a imagem */
+    bottom: 20px; /* 20px do fundo */
+    left: 0; /* Alinha à esquerda */
+    right: 0; /* Alinha à direita */
+    /* Gradiente escuro de baixo para cima */
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: white; /* Texto branco */
+    padding: 30px 20px 20px; /* Espaçamento interno */
+    text-align: center; /* Centraliza texto */
+    font-size: 1.3em; /* Tamanho médio-grande */
+    font-weight: bold; /* Negrito */
+}
+
+/* Animação de fade para troca de slides */
+.fade { 
+    animation: fade 5s ease-in-out; /* 5 segundos de transição suave */
+}
+
+/* Definição da animação fade */
+@keyframes fade {
+    from { opacity: 0.5; } /* Começa semi-transparente */
+    to { opacity: 1; } /* Termina opaco */
+}
+
+/*----------------------------------------
+   BOTÕES DO CARROSSEL (SETAS)
+   - Navegação manual entre slides
+------------------------------------------- */
+.prev, .next {
+    cursor: pointer; /* Muda cursor para indicar clicável */
+    position: absolute; /* Posiciona sobre o carrossel */
+    top: 50%; /* Centraliza verticalmente */
+    margin-top: -30px; /* Ajuste fino de centralização */
+    padding: 15px 18px; /* Espaçamento interno do botão */
+    color: white; /* Texto/ícone branco */
+    font-size: 28px; /* Tamanho grande */
+    font-weight: bold; /* Negrito */
+    transition: all 0.3s; /* Transição suave ao hover */
+    user-select: none; /* Impede seleção do texto */
+    background: rgba(0,0,0,0.5); /* Fundo preto semi-transparente */
+    border-radius: 5px; /* Cantos levemente arredondados */
+    z-index: 100; /* Garante que fique acima das imagens */
+}
+
+/* Posiciona botão anterior à esquerda */
+.prev { left: 15px; }
+
+/* Posiciona botão próximo à direita */
+.next { right: 15px; }
+
+/* Efeito hover nos botões do carrossel */
+.prev:hover, .next:hover { 
+    background: rgba(255,159,28,0.9); /* Fundo laranja ao passar mouse */
+    transform: scale(1.1); /* Aumenta 10% */
+}
+
+/* ==========================================
+   PONTOS INDICADORES DO CARROSSEL
+   - Mostram qual slide está ativo
+========================================== */
+.dots {
+    text-align: center; /* Centraliza os pontos */
+    margin-top: 20px; /* Espaço acima dos pontos */
+}
+
+/* Cada ponto individual */
+.dot {
+    height: 14px; /* Altura do ponto */
+    width: 14px; /* Largura do ponto */
+    margin: 0 6px; /* Espaçamento entre pontos */
+    display: inline-block; /* Alinha horizontalmente */
+    background-color: rgba(255,255,255,0.4); /* Branco semi-transparente */
+    border-radius: 50%; /* Formato circular */
+    transition: all 0.4s; /* Transição suave */
+    cursor: pointer; /* Indica que é clicável */
+}
+
+/* Efeito hover nos pontos */
+.dot:hover {
+    background-color: rgba(255,255,255,0.7); /* Mais opaco ao passar mouse */
+    transform: scale(1.2); /* Aumenta 20% */
+}
+
+/* Ponto ativo (slide atual) */
+.active { 
+    background-color: #ff9f1c; /* Laranja da ODS 11 */
+    transform: scale(1.2); /* Maior que os outros */
+}
+
+/* ==========================================
+   CARDS DOS FOCOS DA ODS 11
+   - 6 cards com ícones e descrições
+   - IMPORTANTE: Sobrescreve o CSS global
+========================================== */
+
+/* Container da seção de tópicos */
+.topicos {
+    margin: 60px 0; /* Espaçamento vertical generoso */
+}
+
+/* Grid dos cards */
+.cards {
+    display: grid; /* Layout em grade */
+    /* Colunas se ajustam automaticamente, mínimo 280px */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px; /* Espaço entre os cards */
+    margin-top: 30px; /* Espaço acima da grade */
+}
+
+/* Cada card individual - SOBRESCREVE O GLOBAL.CSS */
+.cards .card {
+    /* Gradiente de laranja */
+    background: linear-gradient(135deg, #ffb457 0%, #ffa73d 100%) !important;
+    border-left: 6px solid #c8790a; /* Borda laranja escura à esquerda */
+    padding: 30px; /* Espaçamento interno generoso */
+    border-radius: 15px; /* Cantos bem arredondados */
+    color: #000000 !important; /* PRETO - SOBRESCREVE O GLOBAL */
+    text-align: center; /* Centraliza todo o conteúdo */
+    transition: all 0.3s ease; /* Transição suave para hover */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Sombra suave */
+}
+
+/* Efeito hover no card */
+.cards .card:hover {
+    transform: translateY(-8px); /* Sobe 8px */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Sombra mais pronunciada */
+    /* Gradiente mais claro ao passar mouse */
+    background: linear-gradient(135deg, #ffc06e 0%, #ffb457 100%) !important;
+}
+
+
+
+/* Ícone dentro do card */
+.cards .card .card-icon,
+.cards .card i {
+    font-size: 3em; /* Tamanho grande */
+    color: #4d2600 !important; /* Marrom escuro - FORÇADO */
+    margin-bottom: 15px; /* Espaço abaixo do ícone */
+    display: block; /* Ocupa linha inteira */
+}
+
+/* Título do card (H3) */
+.cards .card h3 {
+    font-size: 1.4em !important; /* Tamanho médio-grande */
+    margin: 15px 0 !important; /* Espaçamento vertical */
+    color: #000000 !important; /* PRETO - FORÇADO */
+    font-weight: bold !important; /* Negrito para destaque */
+}
+
+/* Parágrafo descritivo do card */
+.cards .card p {
+    font-size: 1em !important; /* Tamanho padrão */
+    line-height: 1.6 !important; /* Espaçamento entre linhas */
+    color: #1a0f00 !important; /* Marrom muito escuro - FORÇADO */
+}
+
+/* ==========================================
+   SEÇÕES DE METAS E AÇÕES
+   - Listas com fundo semi-transparente
+========================================== */
+.metas-section, .acoes-section {
+    background: rgba(255,255,255,0.1); /* Fundo branco semi-transparente */
+    padding: 40px; /* Espaçamento interno generoso */
+    border-radius: 15px; /* Cantos arredondados */
+    margin: 40px 0; /* Espaçamento vertical */
+    backdrop-filter: blur(10px); /* Efeito de desfoque no fundo */
+}
+
+/* Lista de metas */
+.lista {
+    list-style: none; /* Remove marcadores padrão */
+    padding: 0; /* Remove padding padrão */
+    max-width: 800px; /* Largura máxima */
+    margin: 30px auto; /* Centraliza */
+    text-align: left; /* Alinha texto à esquerda */
+}
+
+/* Cada item da lista de metas */
+.lista li {
+    background: rgba(255,255,255,0.15); /* Fundo semi-transparente */
+    margin: 12px 0; /* Espaçamento entre itens */
+    padding: 18px 25px; /* Espaçamento interno */
+    border-radius: 8px; /* Cantos arredondados */
+    font-size: 1.1em; /* Tamanho médio */
+    border-left: 4px solid #ff9f1c; /* Borda laranja à esquerda */
+    transition: all 0.3s; /* Transição suave */
+}
+
+/* Efeito hover nos itens da lista */
+.lista li:hover {
+    background: rgba(255,255,255,0.25); /* Fundo mais opaco */
+    transform: translateX(10px); /* Desloca 10px para direita */
+}
+
+/* Ícones dentro dos itens da lista */
+.lista li i {
+    margin-right: 12px; /* Espaço entre ícone e texto */
+    color: #ffe2b3; /* Laranja claro */
+}
+
+/* ---------------------------------------
+   GRID DE AÇÕES
+   - Cards menores com ações práticas
+------------------------------------------ */
+.acoes-grid {
+    display: grid; /* Layout em grade */
+    /* Colunas se ajustam automaticamente, mínimo 250px */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px; /* Espaço entre os cards */
+    margin-top: 30px; /* Espaço acima */
+}
+
+/* Cada card de ação */
+.acao-item {
+    background: rgba(255,255,255,0.15); /* Fundo semi-transparente */
+    padding: 25px; /* Espaçamento interno */
+    border-radius: 12px; /* Cantos arredondados */
+    text-align: center; /* Centraliza conteúdo */
+    transition: all 0.3s; /* Transição suave */
+}
+
+/* Efeito hover no card de ação */
+.acao-item:hover {
+    background: rgba(255,255,255,0.25); /* Fundo mais opaco */
+    transform: translateY(-5px); /* Sobe 5px */
+}
+
+/* Ícone do card de ação */
+.acao-item i {
+    font-size: 2.5em; /* Tamanho grande */
+    color: #ffe2b3; /* Laranja claro */
+    margin-bottom: 15px; /* Espaço abaixo */
+    display: block; /* Ocupa linha inteira */
+}
+
+/* Texto do card de ação */
+.acao-item p {
+    font-size: 1.05em; /* Tamanho levemente maior */
+    margin: 0; /* Sem margem */
+    line-height: 1.5; /* Espaçamento entre linhas */
+}
+
+/* ==========================================
+   SEÇÃO CTA (CALL TO ACTION)
+   - Área de destaque para link da ONU
+========================================== */
+.cta-section {
+    /* Gradiente laranja semi-transparente */
+    background: linear-gradient(135deg, rgba(255,159,28,0.3) 0%, rgba(200,121,10,0.3) 100%);
+    padding: 50px; /* Espaçamento interno generoso */
+    border-radius: 15px; /* Cantos arredondados */
+    margin: 50px 0; /* Espaçamento vertical */
+    border: 2px solid rgba(255,255,255,0.2); /* Borda branca sutil */
+}
+
+/* ==========================================
+   BOTÃO
+   - Botão principal de call-to-action
+========================================== */
+.botao {
+    display: inline-block; /* Permite padding e margin */
+    /* Gradiente laranja */
+    background: linear-gradient(135deg, #ff9f1c 0%, #e58b22 100%);
+    padding: 15px 35px; /* Espaçamento interno generoso */
+    color: white; /* Texto branco */
+    text-decoration: none; /* Remove sublinhado */
+    border-radius: 30px; /* Muito arredondado (estilo pílula) */
+    font-size: 1.1em; /* Tamanho médio-grande */
+    font-weight: bold; /* Negrito */
+    transition: all 0.3s; /* Transição suave */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* Sombra para profundidade */
+    margin-top: 20px; /* Espaço acima */
+}
+
+/* Efeito hover no botão */
+.botao:hover {
+    /* Gradiente mais claro ao passar mouse */
+    background: linear-gradient(135deg, #ffb23d 0%, #ff9f1c 100%);
+    transform: translateY(-3px); /* Sobe 3px */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4); /* Sombra mais pronunciada */
+}
+
+/* Ícone dentro do botão */
+.botao i {
+    margin-right: 8px; /* Espaço entre ícone e texto */
+}
+
+/* ==========================================
+   RODAPÉ
+   - Footer com informações do trabalho
+========================================== */
+footer {
+    /* Gradiente laranja */
+    background: linear-gradient(135deg, #ff9f1c 0%, #e58b22 100%);
+    text-align: center; /* Centraliza texto */
+    padding: 30px 20px; /* Espaçamento interno */
+    margin-top: 60px; /* Espaço acima do footer */
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.3); /* Sombra para cima */
+}
+
+/* Parágrafos do footer */
+footer p {
+    margin: 5px 0; /* Espaçamento vertical pequeno */
+    font-size: 1.05em; /* Tamanho levemente maior */
+}
+
+/* Ícones no footer */
+footer i {
+    margin-right: 8px; /* Espaço entre ícone e texto */
+}
+
+/* ==========================================
+   RESPONSIVIDADE - TABLETS
+   - Ajustes para telas médias (até 768px)
+========================================== */
+@media (max-width: 768px) {
+    /* Reduz altura do banner */
+    .banner-ods11 {
+        height: 300px;
+    }
+    
+    /* Reduz tamanho do título do banner */
+    .banner-content h1 {
+        font-size: 1.8em;
+    }
+    
+    /* Reduz tamanho do subtítulo do banner */
+    .banner-content p {
+        font-size: 1.1em;
+    }
+    
+    /* Reduz tamanho dos títulos das seções */
+    .texto-centralizado h2 {
+        font-size: 1.8em;
+    }
+    
+    /* Cards em coluna única */
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Grid de ações em coluna única */
+    .acoes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Reduz tamanho dos botões do carrossel */
+    .prev, .next {
+        padding: 10px 12px;
+        font-size: 20px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE - MOBILE
+   - Ajustes para telas pequenas (até 480px)
+========================================== */
+@media (max-width: 480px) {
+    /* Reduz ainda mais o título do banner */
+    .banner-content h1 {
+        font-size: 1.5em;
+    }
+    
+    /* Reduz tamanho da legenda do carrossel */
+    .carousel-caption {
+        font-size: 1em;
+        padding: 20px 10px 10px;
+    }
+}

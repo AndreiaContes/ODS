@@ -1,0 +1,84 @@
+/*----------------------------------------
+   RESPONSIVIDADE - MOBILE (até 480px)
+   - Ajustes para telas pequenas
+------------------------------------------ */
+@media (max-width: 480px) {  /*um recurso do CSS usado para criar layouts responsivos,
+                                  que se adaptam ao tamanho da tela.*/
+    /* Título ainda menor */
+    .banner-content h1 {
+        font-size: 1.6rem;
+    }
+    
+    /* Ícone menor */
+    .banner-icon {
+        font-size: 3em;
+    }
+    
+    /* Números menores */
+    .stat-number {
+        font-size: 2.5em;
+    }
+    
+    /* Títulos menores */
+    .section-title {
+        font-size: 1.6rem;
+    }
+    
+    /* Cards de conexão em largura total */
+    .conexao-card {
+        max-width: 100%;
+    }
+}
+
+/*----------------------------------------
+   RESPONSIVIDADE - TABLETS (até 768px)
+   - Ajustes para telas médias
+------------------------------------------ */
+@media (max-width: 768px) {
+    /* Banner menor */
+    .banner-ods17 {
+        height: 350px;
+    }
+    
+    /* Título menor */
+    .banner-content h1 {
+        font-size: 2rem;
+    }
+    
+    /* Subtítulo menor */
+    .banner-content p {
+        font-size: 1.1rem;
+    }
+    
+    /* Estatísticas em coluna */
+    .stats-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    /* Títulos menores */
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    /* Cards em coluna */
+    .carousel-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    /* Card ocupa largura total */
+    .card {
+        max-width: 100%;
+    }
+    
+    /* Metas em coluna única */
+    .metas-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Vídeo menor */
+    .video-wrapper iframe {
+        height: 300px;
+    }
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS GLOBAL + ESTILO ODS 11 -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/ods11.css">
+
+    <title>ODS 11 - Cidades Sustentáveis</title>
+
+    <!-- Ícones do carrossel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header> 
+        <div>
+            <nav>
+                <ul class="menu">
+                    <!-- Link para página inicial -->
+                    <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                    
+                    <!-- Link para página ODS 11 -->
+                    <li><a href="ods11.html"><i class="fas fa-city"></i> ODS 11</a></li>
+                    
+                    <!-- Link para página ODS 17 (página atual) -->
+                    <li><a href="ods17.html"><i class="fas fa-handshake"></i> ODS 17</a></li>
+                    
+                    <!-- Link para página Sobre -->
+                    <li><a href="sobre.html"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                    
+                    <!-- Link para página de Contato -->
+                    <li><a href="contato.html"><i class="fas fa-envelope"></i> Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header> 
+
+<!-- BANNER -->
+<section class="banner-ods11">
+    <div class="banner-overlay"></div>
+
+    <div class="banner-content">
+        <h1><i class="fas fa-city"></i> ODS 11 - Cidades e Comunidades Sustentáveis</h1>
+        <p>Construindo cidades inclusivas, seguras, resilientes e sustentáveis para todos</p>
+    </div>
+</section>
+
+<!-- CONTEÚDO -->
+<div class="container">
+
+    <!-- SOBRE A ODS 11 -->
+    <section class="texto-centralizado">
+        <h2><i class="fas fa-info-circle"></i> Sobre a ODS 11</h2>
+        <p>O ODS 11 busca tornar as cidades e comunidades mais inclusivas, seguras, sustentáveis e resilientes. Mais da metade da população mundial vive em áreas urbanas, e esse número deve chegar a 70% até 2050. É fundamental garantir que o crescimento urbano seja planejado de forma sustentável, oferecendo moradia adequada, transporte público eficiente, espaços verdes e infraestrutura resiliente às mudanças climáticas.</p>
+        <p>As cidades são centros de inovação, cultura e desenvolvimento econômico, mas também enfrentam desafios como poluição, desigualdade e vulnerabilidade a desastres naturais. A ODS 11 propõe soluções para transformar nossos espaços urbanos em lugares melhores para viver.</p>
+    </section>
+
+    <!-- ============================================
+         CARROSSEL COM 4 IMAGENS 
+         AQUI ESTÃO OS LINKS DAS IMAGENS!
+    ============================================= -->
+    <section class="carousel-section">
+        <h2 class="texto-centralizado"><i class="fas fa-images"></i> Cidades Sustentáveis pelo Mundo</h2>
+        <div class="carousel">
+            
+            <!-- IMAGEM 1 - MOBILIDADE URBANA -->
+            <div class="slides fade">
+                <img src="/img/carrossel_1.jpg" alt="Mobilidade urbana sustentável">
+                <div class="carousel-caption">Mobilidade urbana sustentável</div>
+            </div>
+
+            <!-- IMAGEM 2 - ESPAÇOS VERDES -->
+            <div class="slides fade">
+                <img src="/img/carrossel_3.avif" alt="Espaços verdes urbanos">
+                <div class="carousel-caption">Espaços verdes e qualidade de vida</div>
+            </div>
+
+            <!-- IMAGEM 3 - TRANSPORTE PÚBLICO -->
+            <div class="slides fade">
+                <img src="/img/carrossel_4.avif" alt="Transporte público moderno">
+                <div class="carousel-caption">Transporte público eficiente e acessível</div>
+            </div>
+
+            <!-- IMAGEM 4 - ARQUITETURA SUSTENTÁVEL -->
+            <div class="slides fade">
+                <img src="/img/carrossel_5.jpg" alt="Arquitetura sustentável">
+                <div class="carousel-caption">Infraestrutura moderna e sustentável</div>
+            </div>
+
+            <!-- Botões de navegação -->
+            <a class="prev" onclick="mudarSlide(-1)">&#10094;</a>
+            <a class="next" onclick="mudarSlide(1)">&#10095;</a>
+        </div>
+
+        <!-- PONTOS INDICADORES (agora são 4) -->
+         <!-- dot”  aqueles pontinhos que você clica para mudar de imagem.-->
+          <!-- onclick serve para rodar um código JavaScript quando o usuário clica naquele elemento-->
+        <div class="dots">
+            <span class="dot" onclick="slideAtual(1)"></span>
+            <span class="dot" onclick="slideAtual(2)"></span>
+            <span class="dot" onclick="slideAtual(3)"></span>
+            <span class="dot" onclick="slideAtual(4)"></span>
+        </div>
+    </section>
+
+    <!-- PRINCIPAIS FOCOS -->
+    <section class="topicos texto-centralizado">
+
+        <!-- fas fa bullseye = icone de alvo-->
+        <h2><i class="fas fa-bullseye"></i> Principais Focos da ODS 11</h2>
+
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-home card-icon"></i>
+                <h3>Moradia Adequada</h3>
+                <p>Garantir acesso a casas seguras, adequadas e com preços acessíveis para todos, especialmente grupos vulneráveis.</p>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-bus card-icon"></i>
+                <h3>Mobilidade Urbana</h3>
+                <p>Proporcionar sistemas de transporte público seguros, acessíveis e sustentáveis, com atenção especial a grupos vulneráveis.</p>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-building card-icon"></i>
+                <h3>Urbanização Sustentável</h3>
+                <p>Promover planejamento urbano inclusivo e sustentável com gestão participativa em todos os países.</p>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-shield-alt card-icon"></i>
+                <h3>Resiliência Climática</h3>
+                <p>Preparar cidades para enfrentar desastres naturais e impactos das mudanças climáticas com estratégias de redução de riscos.</p>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-landmark card-icon"></i>
+                <h3>Patrimônio Cultural</h3>
+                <p>Proteger e salvaguardar o patrimônio cultural e natural do mundo, preservando nossa história e identidade.</p>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-tree card-icon"></i>
+                <h3>Espaços Públicos</h3>
+                <p>Criar áreas verdes e espaços públicos seguros, inclusivos e acessíveis para todos, especialmente mulheres, crianças e idosos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- METAS -->
+    <section class="texto-centralizado metas-section">
+        <h2><i class="fas fa-check-circle"></i> Metas da ODS 11</h2>
+        <ul class="lista">
+            <li><i class="fas fa-chevron-right"></i> Até 2030, garantir acesso a habitação segura, adequada e a preço acessível</li>
+            <li><i class="fas fa-chevron-right"></i> Proporcionar acesso a sistemas de transporte seguros, acessíveis e sustentáveis para todos</li>
+            <li><i class="fas fa-chevron-right"></i> Aumentar a urbanização inclusiva e sustentável, com capacidade para planejamento participativo</li>
+            <li><i class="fas fa-chevron-right"></i> Fortalecer esforços para proteger o patrimônio cultural e natural mundial</li>
+            <li><i class="fas fa-chevron-right"></i> Reduzir significativamente o número de mortes e pessoas afetadas por desastres</li>
+            <li><i class="fas fa-chevron-right"></i> Reduzir o impacto ambiental negativo per capita das cidades, incluindo qualidade do ar e gestão de resíduos</li>
+            <li><i class="fas fa-chevron-right"></i> Proporcionar acesso universal a espaços públicos seguros, inclusivos, acessíveis e verdes</li>
+        </ul>
+    </section>
+
+    <!-- AÇÕES -->
+    <section class="texto-centralizado acoes-section">
+        <h2><i class="fas fa-hands-helping"></i> Ações que Podemos Fazer</h2>
+        <div class="acoes-grid">
+            <div class="acao-item">
+                <i class="fas fa-seedling"></i>
+                <p>Criar hortas comunitárias e espaços verdes em bairros</p>
+            </div>
+            <div class="acao-item">
+                <i class="fas fa-recycle"></i>
+                <p>Promover reciclagem e gestão adequada de resíduos</p>
+            </div>
+            <div class="acao-item">
+                <i class="fas fa-bicycle"></i>
+                <p>Utilizar transporte público, bicicleta ou caminhada</p>
+            </div>
+            <div class="acao-item">
+                <i class="fas fa-lightbulb"></i>
+                <p>Economizar energia e água nas residências</p>
+            </div>
+            <div class="acao-item">
+                <i class="fas fa-users"></i>
+                <p>Participar de iniciativas locais de planejamento urbano</p>
+            </div>
+            <div class="acao-item">
+                <i class="fas fa-heart"></i>
+                <p>Apoiar projetos sociais que beneficiem a comunidade</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINK ONU -->
+    <section class="texto-centralizado cta-section">
+        <h2><i class="fas fa-globe"></i> Saiba Mais</h2>
+        <p>Visite o site oficial da ONU para conhecer mais sobre a ODS 11 e como contribuir para cidades mais sustentáveis</p>
+        <a href="https://brasil.un.org/pt-br/sdgs/11" target="_blank" class="botao">
+            <i class="fas fa-external-link-alt"></i> Acessar ODS 11 no Site da ONU
+        </a>
+    </section>
+
+</div>
+
+
+
+<!-- JS DO CARROSSEL -->
+<script>
+let slideIndex = 1;
+mostrarSlide(slideIndex);
+
+function mudarSlide(n) {
+    mostrarSlide(slideIndex += n);
+}
+
+function slideAtual(n) {
+    mostrarSlide(slideIndex = n);
+}
+
+function mostrarSlide(n) {
+    let i;
+    let slides = document.getElementsByClassName("slides");
+    let dots = document.getElementsByClassName("dot");
+    
+    if (n > slides.length) { slideIndex = 1 }
+    if (n < 1) { slideIndex = slides.length }
+    
+    for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+    
+    for (i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+    }
+    
+    slides[slideIndex - 1].style.display = "block";
+    dots[slideIndex - 1].className += " active";
+}
+
+// Auto-play do carrossel (troca a cada 4,5 segundos)
+setInterval(function() {
+    mudarSlide(1);
+}, 4500);
+</script>
+
+
+<footer>
+    <p><i class="fas fa-graduation-cap"></i> Trabalho Acadêmico - ODS 11: Cidades e Comunidades Sustentáveis</p>
+    <p style="font-size: 0.9em; margin-top: 5px;">Objetivos de Desenvolvimento Sustentável - Agenda 2030</p>
+</footer>
+
+</body>
+</html>

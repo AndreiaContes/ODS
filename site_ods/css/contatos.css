@@ -1,0 +1,145 @@
+/* ---------------------------------------------
+   ESTILO DA SEÇÃO DE CONTATO 
+   -------------------------------------------- */
+
+/* Fundo geral suave cinza */
+.secao-contato {
+    background: #f3f3f3;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap; /* Permite quebrar para mobile */
+}
+
+/* --------------------------------------------
+   CARD GERAL (tanto o de contatos como o formulário)
+   -------------------------------------------- */
+   .icon {
+  margin-right: 8px;
+  color: #41495a;
+  font-size: 12px;
+}
+
+.card-contatos,
+.card-formulario {
+    background: #ffffff;              /* Fundo branco */
+    padding: 30px;
+    width: 360px;                     /* Largura padrão do card */
+    border-radius: 12px;              /* Bordas arredondadas */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Sombra suave */
+}
+
+/* Títulos internos dos cards */
+.card-contatos h2,
+.card-formulario h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: #1e2a47; /* Azul escuro elegante */
+    text-align: left;
+}
+
+/* --------------------------------------------
+   CARD DE CONTATOS (ICONS + TEXTO)
+   -------------------------------------------- */
+.card-contatos p {
+    font-size: 14px;
+    line-height: 22px;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* Lista com ícones */
+.lista-infos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-infos li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Estilo dos ícones (pode substituir por imagem/ícone real depois) */
+.lista-infos .icone {
+    font-size: 14px;
+    margin-right: 10px;
+    color: #1e2a47;
+}
+
+
+/* --------------------------------------------
+   FORMULÁRIO – CARD DIREITO
+   -------------------------------------------- */
+
+/* Labels acima dos inputs */
+.card-formulario label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Inputs de texto */
+.card-formulario input,
+.card-formulario textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+/* Ao clicar no input */
+.card-formulario input:focus,
+.card-formulario textarea:focus {
+    border-color: #506fa9;      /* Azul suave */
+    box-shadow: 0 0 4px rgba(80, 111, 169, 0.3);
+}
+
+/* Textarea - <textarea> é um campo de texto multilinha, usado em formulários quando 
+a pessoa precisa escrever mensagens, comentários, descrições, etc.*/
+.card-formulario textarea {
+    height: 120px;
+    resize: none;
+}
+
+/* Botão enviar */
+.btn-enviar {
+    width: 100%;
+    padding: 10px;
+    background-color: #2d3e73;       /* Azul escuro */
+    color: white;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Hover do botão */
+.btn-enviar:hover {
+    background-color: #1c2a52;
+}
+
+/* --------------------------------------------
+   RESPONSIVIDADE (celulares)
+   -------------------------------------------- */
+@media (max-width: 820px) {
+
+    /* Cards empilharão verticalmente */
+    .secao-contato {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-contatos,
+    .card-formulario {
+        width: 100%;
+        max-width: 420px;
+    }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Página de Contato - ODS 11 e 17</title>
+
+    <!-- Importa o arquivo global de estilos do site -->
+    <link rel="stylesheet" href="/css/global.css">
+
+    <!-- Importa o CSS específico desta página -->
+    <link rel="stylesheet" href="../css/contatos.css">
+
+    <!-- Importa biblioteca de ícones (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+
+<body>
+
+    <!------------------------------------------------------
+           CABEÇALHO PRINCIPAL COM MENU DE NAVEGAÇÃO
+    --------------------------------------------------------->
+    <header> 
+        <div>
+            <nav>
+                <ul class="menu">
+                    <!-- Link para página inicial -->
+                    <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                    
+                    <!-- Link para página ODS 11 -->
+                    <li><a href="ods11.html"><i class="fas fa-city"></i> ODS 11</a></li>
+                    
+                    <!-- Link para página ODS 17 (página atual) -->
+                    <li><a href="ods17.html"><i class="fas fa-handshake"></i> ODS 17</a></li>
+                    
+                    <!-- Link para página Sobre -->
+                    <li><a href="sobre.html"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                    
+                    <!-- Link para página de Contato -->
+                    <li><a href="contato.html"><i class="fas fa-envelope"></i> Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header> 
+
+
+    <!------------------------------------------------------------
+                     SEÇÃO PRINCIPAL DE CONTATO  
+         Dois cards lado a lado: Informações + Formulário
+    ------------------------------------------------------------ -->
+    <section class="secao-contato">
+
+        <!--------------------------------------------------
+             CARD ESQUERDO — INFORMAÇÕES DE CONTATO
+        -------------------------------------------------- -->
+        <div class="card-contatos">
+
+            <!-- Título do card -->
+            <h2>Contato</h2>
+
+            <!-- Texto introdutório explicando o propósito -->
+            <p>
+                Caso queira entrar em contato, abaixo você encontra nossos canais oficiais.
+                Ficaremos felizes em responder seu e-mail, ligação ou mensagem pelo WhatsApp.
+            </p>
+
+            <!-- Lista com ícones e informações de contato -->
+            <ul class="lista-infos">
+
+                <!-- Endereço -->
+                <li>
+                    <span class="icone">
+                        <i class="fa-solid fa-location-dot"></i>
+                    
+                    <span>Rua São Clemente, 226 — Rio de Janeiro, RJ</span>
+                </li>
+
+                <!-- Telefone -->
+                <li>
+                    <span class="icone">
+                        <i class="fa-solid fa-phone"></i>
+                
+                    <span>(21) 9999-9999</span>
+                </li>
+
+                <!-- E-mail -->
+                <li>
+                    <span class="icone">
+                        <i class="fa-solid fa-envelope"></i>
+                    
+                    <span> email@exemplo.com</span>
+                </li>
+
+                <!-- WhatsApp -->
+                <li>
+                    <span class="icone">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    
+                    <span>(21) 99999-9999</span>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!------------------------------------------------
+             CARD DIREITO — FORMULÁRIO DE CONTATO
+        ------------------------------------------------- -->
+        <div class="card-formulario">
+
+            <!-- Título do card -->
+            <h2>Fale Conosco</h2>
+
+            <!-- Início do formulário -->
+            <form id="form-contato">
+
+                <!-- Campo Nome -->
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" required placeholder="Seu nome completo">
+
+                <!-- Campo E-mail -->
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required placeholder="Seu melhor e-mail">
+
+                <!-- Campo Mensagem -->
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" required placeholder="Digite sua mensagem"></textarea>
+
+                <!-- Botão de envio -->
+                <button type="submit" class="btn-enviar">Enviar</button>
+
+            </form>
+        </div>
+
+    </section>
+
+    
+
+<!--Rodapé-->
+<footer style="text-align: center; padding: 15px; background-color: #2f92ba; font-size: 14px;">
+    © 2025 — Este site foi desenvolvido exclusivamente para fins educacionais.
+</footer>
+</body>
+</html>

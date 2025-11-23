@@ -1,0 +1,74 @@
+main {
+    text-align: center;
+}
+
+img {
+    width: 800px;
+}
+ /* ----------------------------------------------
+    BANNER SUPERIOR ODS 17
+------------------------------------------------ */
+.banner-ods17 {
+    position: relative;
+    width: 100%;
+    height: 330px;
+    background: url('../img/banner_pag_1.png') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.banner-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 25, 70, 0.6);
+    top: 0;
+    left: 0;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    max-width: 80%;
+}
+
+.banner-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.banner-content p {
+    font-size: 1.2rem;
+    margin-top: 0;
+}
+
+
+
+.imagem-ods table {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.imagem-ods img {
+    width: 700px;
+    border-radius: 10px;
+    transition: transform .3s ease;
+}
+
+.imagem-ods img:hover {
+    transform: scale(1.05);
+}
+
+p {
+    text-align: center;
+  max-width: 900px;     /* largura máxima do texto */
+  margin: 0 auto;       /* centraliza o bloco na página */
+  text-align: center;   /* centraliza o texto */
+  padding: 20px;
+}
+
